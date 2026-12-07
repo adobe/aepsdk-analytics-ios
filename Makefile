@@ -147,8 +147,8 @@ test-podspec:
 # Builds the AEPAnalytics target in Swift 6 language mode. AEPANALYTICS_SWIFT_VERSION is
 # only referenced by the AEPAnalytics target, so dependency pods keep their own modes.
 build-swift6:
-	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=iOS Simulator' AEPANALYTICS_SWIFT_VERSION=6.0
-	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=tvOS Simulator' AEPANALYTICS_SWIFT_VERSION=6.0
+	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=iOS Simulator' AEPANALYTICS_SWIFT_VERSION=6.0 AEPANALYTICS_WARNINGS_AS_ERRORS=YES
+	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=tvOS Simulator' AEPANALYTICS_SWIFT_VERSION=6.0 AEPANALYTICS_WARNINGS_AS_ERRORS=YES
 
 # Compiles a Swift 6 consumer that calls the public completion-handler APIs with
 # plain closures from @MainActor code (protects the @Sendable contract). The
