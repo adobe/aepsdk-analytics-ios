@@ -1,6 +1,5 @@
 # Adobe Experience Platform Analytics SDK
 
-[![CocoaPods](https://img.shields.io/github/v/release/adobe/aepsdk-analytics-ios?label=CocoaPods&logo=apple&logoColor=white&color=orange)](https://cocoapods.org/pods/AEPAnalytics) 
 [![SPM](https://img.shields.io/github/v/release/adobe/aepsdk-analytics-ios?label=SPM&logo=apple&logoColor=white&color=orange)](https://github.com/adobe/aepsdk-analytics-ios/releases) 
 [![CircleCI](https://img.shields.io/circleci/project/github/adobe/aepsdk-analytics-ios/main.svg?logo=circleci&label=Build)](https://circleci.com/gh/adobe/workflows/aepsdk-analytics-ios) 
 [![Code Coverage](https://img.shields.io/codecov/c/github/adobe/aepsdk-analytics-ios/main.svg?logo=codecov&label=Coverage)](https://codecov.io/gh/adobe/aepsdk-analytics-ios/branch/main)
@@ -14,32 +13,6 @@ The AEPAnalytics extension enables sending mobile application interaction data t
 - Swift 5.10 (or newer)
 
 ## Installation
-These are currently the supported installation options:
-
-### [CocoaPods](https://guides.cocoapods.org/using/using-cocoapods.html)
-```ruby
-# Podfile
-use_frameworks!
-
-# For app development, include all the following pods
-target 'YOUR_TARGET_NAME' do
-    pod 'AEPAnalytics'
-    pod 'AEPCore'
-    pod 'AEPIdentity'
-end
-
-# For extension development, include AEPAnalytics and its dependencies
-target 'YOUR_TARGET_NAME' do
-    pod 'AEPAnalytics'
-    pod 'AEPCore'
-end
-```
-
-Replace `YOUR_TARGET_NAME` and then, in the `Podfile` directory, type:
-
-```bash
-$ pod install
-```
 
 ### [Swift Package Manager](https://github.com/apple/swift-package-manager)
 
@@ -68,7 +41,52 @@ Include `AEPAnalytics.xcodeproj` in the targeted Xcode project and link all nece
 
 ### Binaries
 
-Run `make archive` from the root directory to generate `.xcframeworks` for each module under the `build` folder. Drag and drop all `.xcframeworks` to your app target in Xcode.
+Run `make archive` from the root directory to generate `AEPAnalytics.xcframework` under the `build` folder. Drag and drop the `.xcframework` to your app target in Xcode.
+
+`AEPAnalytics.xcframework` links `AEPCore`, `AEPServices` and `AEPRulesEngine` dynamically and does not embed them; add the matching core XCFrameworks from the [aepsdk-core-ios releases](https://github.com/adobe/aepsdk-core-ios/releases) to your app as well.
+
+## Development
+
+The `AEPAnalytics` framework target in `AEPAnalytics.xcodeproj` (used by `make archive` to build `AEPAnalytics.xcframework`) compiles and links against the released core XCFrameworks. To download them after cloning the project, run the following command from the root directory:
+
+```shell
+make setup-deps
+```
+
+This downloads `AEPCore`, `AEPServices` and `AEPRulesEngine` from the [aepsdk-core-ios release](https://github.com/adobe/aepsdk-core-ios/releases) pinned by `AEPCORE_VERSION` in the `Makefile` into the git-ignored `.deps` folder. `make archive`, `make open` and the other framework build targets run it automatically. To use another core release, pass the version, for example `make setup-deps AEPCORE_VERSION=5.13.0`.
+
+### Open the Xcode project
+
+To open the project in Xcode, run the following command from the root directory of the repository:
+
+```shell
+make open
+```
+
+### Sample apps
+
+The `TestAppiOS`, `TestApptvOS` and `TestAppExt` (File Provider extension) sample apps live in the Swift Package Manager project `TestApps/AEPAnalyticsTestApp.xcodeproj`. It uses this checkout of `AEPAnalytics` as a local package and fetches `AEPCore` (including `AEPServices`, `AEPIdentity` and `AEPLifecycle`) and (for the iOS app) `AEPAssurance` from their GitHub repositories. To open it, or to build both apps, run:
+
+```shell
+make open-app
+make build-sample-apps
+```
+
+### Command line integration
+
+To run all test suites from the command line, use the following command:
+
+```shell
+make test
+```
+
+Tests run from the Swift Package Manager test project `TestApps/AEPAnalyticsSPMTests/AEPAnalyticsSPMTests.xcodeproj`. It uses this checkout of `AEPAnalytics` as a local package and fetches `AEPCore` and the test-only `AEPTestUtils` package from their GitHub repositories; no sibling checkouts are needed. To try a local change in one of those packages, drag its folder into the open project in Xcode (local package override) and do not commit that change.
+
+`AEPTestUtils` is never a dependency of `Package.swift`; run `make check-test-setup` to verify the test setup and that `AEPAnalytics.xcodeproj` compiles the same files as `Package.swift`. If the repository lives in a privacy-protected folder (for example `~/Documents`), pass a DerivedData path outside of it, for example `make test TEST_DERIVED_DATA=~/Library/Developer/Xcode/DerivedData/AEPAnalyticsSPMTests`.
+
+### Code style
+
+This project uses [SwiftLint](https://github.com/realm/SwiftLint) to check and enforce Swift style and conventions. Install it with [Homebrew](https://brew.sh) (`brew install swiftlint`); `make lint` and `make lint-autocorrect` use the `swiftlint` found on your `PATH`.
 
 ## Documentation
 
@@ -77,6 +95,10 @@ Additional documentation for usage and SDK architecture can be found under the [
 ## Contributing
 
 Contributions are welcomed! Read the [Contributing Guide](./.github/CONTRIBUTING.md) for more information.
+
+## Kept until aepsdk-commons is fixed
+
+The GitHub workflows (`build-and-test.yml`, `release.yml`, `update_versions.yml`) call the shared [aepsdk-commons](https://github.com/adobe/aepsdk-commons) workflows, which still run CocoaPods steps. Until those steps become optional, this repository keeps a stub `Gemfile` (for `bundle install`) and the no-op `make ci-pod-install` and `make test-podspec` targets. CocoaPods is not used anywhere else.
 
 ## Licensing
 

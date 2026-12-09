@@ -14,6 +14,7 @@ import XCTest
 import AEPServices
 @testable import AEPAnalytics
 @testable import AEPCore
+import AEPTestUtils
 
 class AnalyticsFunctionalTestBase: XCTestCase {
     var analytics: AnalyticsBase!

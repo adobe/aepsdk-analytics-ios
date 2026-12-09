@@ -17,7 +17,7 @@ on:
         required: true
 
       core-dependency:
-        description: 'If a version is provided, update AEPCore dependency in podspec and Package.swift'
+        description: 'If a version is provided, update AEPCore dependency in Package.swift'
         required: false
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel

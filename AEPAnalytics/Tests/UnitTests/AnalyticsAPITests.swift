@@ -12,6 +12,7 @@
 
 import XCTest
 import AEPServices
+import AEPTestUtils
 @testable import AEPCore
 @testable import AEPAnalytics
 

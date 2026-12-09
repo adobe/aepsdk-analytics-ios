@@ -10,6 +10,7 @@
  */
 
 @testable import AEPServices
+import AEPTestUtils
 import Foundation
 
 public class MockDataQueueService: DataQueuing {
