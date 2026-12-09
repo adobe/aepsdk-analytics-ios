@@ -12,6 +12,7 @@
 
 import XCTest
 import AEPServices
+import AEPTestUtils
 @testable import AEPAnalytics
 
 class AnalyticsPropertiesTest: XCTestCase {

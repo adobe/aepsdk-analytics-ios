@@ -13,6 +13,7 @@
 @testable import AEPCore
 @testable import AEPServices
 @testable import AEPAnalytics
+import AEPTestUtils
 import XCTest
 import Foundation
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1510"
+   LastUpgradeVersion = "2700"
    version = "1.3">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -14,10 +14,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "D6D5F35525C8806D008148B3"
-               BuildableName = "TestAppiOS.app"
-               BlueprintName = "TestAppiOS"
-               ReferencedContainer = "container:AEPAnalytics.xcodeproj">
+               BlueprintIdentifier = "2E10464B2862542500FC6096"
+               BuildableName = "TestApptvOS.app"
+               BlueprintName = "TestApptvOS"
+               ReferencedContainer = "container:AEPAnalyticsTestApp.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -44,10 +44,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "D6D5F35525C8806D008148B3"
-            BuildableName = "TestAppiOS.app"
-            BlueprintName = "TestAppiOS"
-            ReferencedContainer = "container:AEPAnalytics.xcodeproj">
+            BlueprintIdentifier = "2E10464B2862542500FC6096"
+            BuildableName = "TestApptvOS.app"
+            BlueprintName = "TestApptvOS"
+            ReferencedContainer = "container:AEPAnalyticsTestApp.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,10 +61,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "D6D5F35525C8806D008148B3"
-            BuildableName = "TestAppiOS.app"
-            BlueprintName = "TestAppiOS"
-            ReferencedContainer = "container:AEPAnalytics.xcodeproj">
+            BlueprintIdentifier = "2E10464B2862542500FC6096"
+            BuildableName = "TestApptvOS.app"
+            BlueprintName = "TestApptvOS"
+            ReferencedContainer = "container:AEPAnalyticsTestApp.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
